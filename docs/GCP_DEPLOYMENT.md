@@ -85,7 +85,7 @@ gcloud services enable artifactregistry.googleapis.com
 cd "/Users/ashwingurumoorthy/Documents/Default Project/agentic-aiops-platform"
 
 # Build the container
-gcloud builds submit --tag gcr.io/YOUR_PROJECT_ID/aiops-backend -f Dockerfile.backend .
+gcloud builds submit --tag gcr.io/YOUR_PROJECT_ID/aiops-backend -f Dockerfile .
 
 # Deploy to Cloud Run
 gcloud run deploy aiops-backend \
@@ -172,7 +172,7 @@ https://aiops-backend-xxxx-uc.a.run.app/docs
 gcloud run services logs read aiops-backend --region us-central1
 
 # Update backend
-gcloud builds submit --tag gcr.io/YOUR_PROJECT_ID/aiops-backend -f Dockerfile.backend .
+gcloud builds submit --tag gcr.io/YOUR_PROJECT_ID/aiops-backend -f Dockerfile .
 gcloud run deploy aiops-backend --image gcr.io/YOUR_PROJECT_ID/aiops-backend --region us-central1
 
 # Update frontend

@@ -125,7 +125,7 @@
 **Issue:** No `.dockerignore` exists in `agentic-aiops-platform/`. Build context includes `.git/`, `venv/`, `node_modules/`, `data/`, `tests/`.
 
 ### W14. Docker runs as root
-**Files:** `Dockerfile`, `Dockerfile.backend` (note: these are byte-identical duplicates)
+**Files:** `Dockerfile`
 **Fix:** Add non-root user.
 
 ### W15. Terraform modules are empty and broken
