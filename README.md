@@ -190,3 +190,4 @@ cd infra/terraform && terraform apply
 4. **4-Tier Memory**: Session (Redis TTL), Conversation (Redis list), Long-term (Redis hash), Organizational (Redis key patterns)
 5. **Risk Engine**: Scored risk evaluation with configurable thresholds for auto-approve, high-risk, and critical
 6. **Defense in Depth**: RBAC + encryption + PII masking + audit logging at every layer
+7. **Checkpointer**: LangGraph uses an in-memory `MemorySaver` checkpointer by default (conversation/approval state is lost on restart). For production, swap in a persistent checkpointer (e.g. Postgres-backed) before deploying.
