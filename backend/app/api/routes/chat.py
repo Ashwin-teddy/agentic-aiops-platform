@@ -42,7 +42,10 @@ async def chat(
     except Exception as e:
         REQUEST_COUNT.labels(method="POST", endpoint="/chat", status="500").inc()
         logger.error("chat_error", error=str(e))
-        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="An error occurred while processing your request. Please try again.",
+        )
 
 
 @router.get("/sessions/{session_id}/history")
@@ -55,4 +58,7 @@ async def get_session_history(
     workflow = get_aiops_workflow()
     context = await workflow.memory_manager.get_session_context(session_id)
     history = await workflow.memory_manager.get_user_history(current_user.user_id)
-    return {"session_id": session_id, "context": context, "history": history}
+    # Scope history to the requested session so the response is consistent
+    # with the session_id in the path (each turn carries its session_id).
+    session_history = [turn for turn in history if turn.get("session_id") == session_id]
+    return {"session_id": session_id, "context": context, "history": session_history}
