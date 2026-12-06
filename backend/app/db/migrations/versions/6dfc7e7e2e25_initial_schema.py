@@ -5,17 +5,17 @@ Revises:
 Create Date: 2026-12-06 09:44:00.734082
 
 """
-from typing import Sequence, Union
+from collections.abc import Sequence
 
-from alembic import op
 import sqlalchemy as sa
+from alembic import op
 from sqlalchemy.dialects import postgresql
 
 # revision identifiers, used by Alembic.
 revision: str = '6dfc7e7e2e25'
-down_revision: Union[str, Sequence[str], None] = None
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | Sequence[str] | None = None
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 
 def upgrade() -> None:
@@ -136,7 +136,7 @@ def upgrade() -> None:
     sa.Column('resolved_at', sa.DateTime(timezone=True), nullable=True),
     sa.Column('expires_at', sa.DateTime(timezone=True), nullable=True),
     sa.Column('metadata', postgresql.JSONB(astext_type=sa.Text()), nullable=False),
-    sa.ForeignKeyConstraint(['user_id'], ['users.id'], ),
+    sa.ForeignKeyConstraint(['user_id'], ['users.id'] ),
     sa.PrimaryKeyConstraint('id')
     )
     op.create_index(op.f('ix_access_requests_resource_type'), 'access_requests', ['resource_type'], unique=False)
@@ -155,7 +155,7 @@ def upgrade() -> None:
     sa.Column('responded_at', sa.DateTime(timezone=True), nullable=True),
     sa.Column('expires_at', sa.DateTime(timezone=True), nullable=True),
     sa.Column('metadata', postgresql.JSONB(astext_type=sa.Text()), nullable=False),
-    sa.ForeignKeyConstraint(['requester_id'], ['users.id'], ),
+    sa.ForeignKeyConstraint(['requester_id'], ['users.id'] ),
     sa.PrimaryKeyConstraint('id')
     )
     op.create_index(op.f('ix_approvals_approver_id'), 'approvals', ['approver_id'], unique=False)
@@ -174,7 +174,7 @@ def upgrade() -> None:
     sa.Column('started_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
     sa.Column('completed_at', sa.DateTime(timezone=True), nullable=True),
     sa.Column('timeout_at', sa.DateTime(timezone=True), nullable=True),
-    sa.ForeignKeyConstraint(['workflow_id'], ['workflows.id'], ),
+    sa.ForeignKeyConstraint(['workflow_id'], ['workflows.id'] ),
     sa.PrimaryKeyConstraint('id')
     )
     op.create_index(op.f('ix_workflow_executions_session_id'), 'workflow_executions', ['session_id'], unique=False)
