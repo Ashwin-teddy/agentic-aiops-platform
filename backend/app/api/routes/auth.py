@@ -3,7 +3,6 @@ from __future__ import annotations
 import uuid
 
 import bcrypt
-
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 

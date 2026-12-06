@@ -159,18 +159,17 @@ class OllamaAdapter(BaseLLMAdapter):
                 "num_predict": max_tokens or self.config.max_tokens,
             },
         }
-        async with httpx.AsyncClient(timeout=300) as client:
-            async with client.stream(
-                "POST", f"{self.base_url}/api/chat", json=payload, headers=self.headers
-            ) as response:
-                async for line in response.aiter_lines():
-                    if line.strip():
-                        try:
-                            chunk = json.loads(line)
-                            if chunk.get("message", {}).get("content"):
-                                yield chunk["message"]["content"]
-                        except json.JSONDecodeError:
-                            continue
+        async with httpx.AsyncClient(timeout=300) as client, client.stream(
+            "POST", f"{self.base_url}/api/chat", json=payload, headers=self.headers
+        ) as response:
+            async for line in response.aiter_lines():
+                if line.strip():
+                    try:
+                        chunk = json.loads(line)
+                        if chunk.get("message", {}).get("content"):
+                            yield chunk["message"]["content"]
+                    except json.JSONDecodeError:
+                        continue
 
     async def health_check(self) -> bool:
         try:
